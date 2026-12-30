@@ -1,38 +1,20 @@
-import { motion } from 'framer-motion'
-import { TrendingUp, Code, GitBranch, Clock } from 'lucide-react'
+import { TrendingUp, Grid, FileCode, CheckCircle } from 'lucide-react'
 
-const FactoryStats = () => {
+const FactoryStats = ({ projects }) => {
   const stats = [
-    { label: 'Total Code Lines', value: '125,847', icon: Code, color: 'text-vitarn-gold' },
-    { label: 'Git Commits', value: '10', icon: GitBranch, color: 'text-vitarn-amber' },
-    { label: 'Build Time', value: '2.5s', icon: Clock, color: 'text-vitarn-orange' },
-    { label: 'Success Rate', value: '100%', icon: TrendingUp, color: 'text-vitarn-red' },
+    { label: 'Catalog entries', value: projects.length, Icon: Grid },
+    { label: 'Linked public sources', value: projects.filter(item => item.source_url).length, Icon: FileCode },
+    { label: 'Verified projects', value: 'Not assessed here', Icon: CheckCircle },
   ]
-
   return (
-    <div className="glass-card p-6">
-      <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-        <TrendingUp className="w-6 h-6 text-vitarn-amber" />
-        Factory Statistics
-      </h2>
-
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {stats.map((stat, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: index * 0.1 }}
-            className="p-4 bg-glass-100 rounded-xl"
-          >
-            <stat.icon className={`w-6 h-6 ${stat.color} mb-2`} />
-            <p className="text-gray-400 text-sm mb-1">{stat.label}</p>
-            <p className="text-2xl font-bold">{stat.value}</p>
-          </motion.div>
-        ))}
-      </div>
-    </div>
+    <section className="glass-card p-6">
+      <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><TrendingUp className="w-6 h-6 text-vitarn-amber" /> Catalog statistics</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">{stats.map(({ label, value, Icon }) => (
+        <div key={label} className="p-4 bg-glass-100 rounded-xl"><Icon className="w-6 h-6 text-vitarn-gold mb-2" /><p className="text-gray-300 text-sm">{label}</p><p className="text-lg font-bold">{value}</p></div>
+      ))}</div>
+      <p className="text-sm text-gray-400 mt-4">Build times and success rates are not measured by this dashboard.</p>
+    </section>
   )
 }
-
 export default FactoryStats
+

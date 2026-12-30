@@ -14,6 +14,7 @@ export default {
         },
         vitarn: {
           gold: '#fbbf24',
+      green: '#22c55e',
       amber: '#f59e0b',
       orange: '#f97316',
       red: '#ef4444',
@@ -23,3 +24,4 @@ export default {
   },
   plugins: [],
 }
+
